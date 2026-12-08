@@ -125,26 +125,36 @@ export const Navbar: React.FC<NavbarProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-4 text-[11px] sm:text-xs">
+          <div className="flex items-center gap-3 sm:gap-4 text-[11px] sm:text-xs">
             <a 
-              href="mailto:giuli.pereira@gmail.com" 
+              href="mailto:acedep@hotmail.com" 
               className="hidden md:flex items-center gap-1 text-slate-300 hover:text-[#d4af37] transition-colors"
             >
               <Mail className="w-3.5 h-3.5 text-[#d4af37]" />
-              giuli.pereira@gmail.com
+              acedep@hotmail.com
             </a>
-            <a 
-              href="tel:11998809708"
-              className="flex items-center gap-1 text-slate-300 hover:text-[#d4af37] transition-colors cursor-pointer"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#d4af37]" />
-              (11) 99880-9708
-            </a>
+            <div className="flex items-center gap-1.5 text-slate-300">
+              <Phone className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
+              <a 
+                href="tel:11981047553"
+                className="hover:text-[#d4af37] transition-colors cursor-pointer"
+              >
+                (11) 98104-7553
+              </a>
+              <span className="hidden xl:inline text-slate-500">•</span>
+              <a 
+                href="tel:11988231504"
+                className="hidden xl:inline hover:text-[#d4af37] transition-colors cursor-pointer"
+              >
+                (11) 98823-1504
+              </a>
+            </div>
 
             {/* Folheto shortcut on topbar */}
             <button
+              type="button"
               onClick={() => onOpenFlyerModal ? onOpenFlyerModal() : handleNavClick('folheto')}
-              className="flex items-center gap-1 text-[#f3e5ab] hover:text-[#d4af37] bg-white/10 hover:bg-white/15 px-2 py-0.5 rounded-md transition-colors cursor-pointer text-[11px] font-bold border border-[#d4af37]/30"
+              className="flex items-center gap-1 text-[#f3e5ab] hover:text-[#d4af37] bg-white/10 hover:bg-white/15 px-2 py-0.5 rounded-md transition-colors cursor-pointer text-[11px] font-bold border border-[#d4af37]/30 shrink-0"
               title="Folheto para Impressão da ACEDEP (A4 & PDF)"
             >
               <Printer className="w-3.5 h-3.5 text-[#d4af37]" />
@@ -236,9 +246,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Imprimir Folheto Button - Visible on all devices */}
             <button
+              type="button"
               id="btn-imprimir-folheto-nav"
               onClick={() => onOpenFlyerModal ? onOpenFlyerModal() : handleNavClick('folheto')}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold text-[#f3e5ab] hover:text-white bg-[#0f284a] hover:bg-[#163866] border border-[#d4af37]/40 hover:border-[#d4af37] transition-all cursor-pointer shadow-sm"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold text-[#f3e5ab] hover:text-white bg-[#0f284a] hover:bg-[#163866] border border-[#d4af37]/40 hover:border-[#d4af37] transition-all cursor-pointer shadow-sm shrink-0 relative z-10"
               title="Folheto de Divulgação para Impressão (A4 & PDF)"
             >
               <Printer className="w-4 h-4 text-[#d4af37]" />

@@ -47,16 +47,52 @@
     print-color-adjust: exact !important;
     margin: 0 !important;
     padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
   }
 
   /* Hide website UI, navigation, buttons, and footers when printing */
-  header, 
-  footer, 
-  nav, 
-  .no-print, 
+  header,
+  footer,
+  nav,
+  .no-print,
   #mobile-drawer-menu,
   button:not(#print-force-show) {
     display: none !important;
+  }
+
+  /* When printing from the FlyerModal, hide the underlying main page */
+  body.printing-flyer main:not(:has(#acedep-printable-flyer)) {
+    display: none !important;
+  }
+
+  /* Unclip modal container during print so full A4 sheet renders cleanly */
+  .flyer-modal-overlay {
+    position: static !important;
+    inset: auto !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .flyer-modal-card {
+    max-width: none !important;
+    max-height: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  .flyer-modal-body {
+    padding: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+    display: block !important;
   }
 
   /* Ensure flyer sheet takes priority and fits crisp A4 page */

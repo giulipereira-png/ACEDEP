@@ -9,7 +9,8 @@ import {
   ChevronUp,
   Lock,
   UserPlus,
-  Printer
+  Printer,
+  Globe
 } from 'lucide-react';
 import { Logo } from './Logo';
 import { usePhotos } from '../context/PhotosContext';
@@ -247,10 +248,10 @@ export const Footer: React.FC<FooterProps> = ({
                 <div>
                   <span className="block text-slate-400 text-[11px]">E-mail Oficial:</span>
                   <a 
-                    href="mailto:giuli.pereira@gmail.com" 
+                    href="mailto:acedep@hotmail.com" 
                     className="text-white hover:text-[#d4af37] transition-colors font-medium"
                   >
-                    giuli.pereira@gmail.com
+                    acedep@hotmail.com
                   </a>
                 </div>
               </li>
@@ -259,11 +260,35 @@ export const Footer: React.FC<FooterProps> = ({
                 <Phone className="w-4 h-4 text-[#d4af37] shrink-0 mt-0.5" />
                 <div>
                   <span className="block text-slate-400 text-[11px]">Telefone / WhatsApp:</span>
+                  <div className="flex flex-wrap items-center gap-1.5 text-white font-medium">
+                    <a 
+                      href="tel:11981047553"
+                      className="hover:text-[#d4af37] transition-colors"
+                    >
+                      (11) 98104-7553
+                    </a>
+                    <span className="text-slate-500">•</span>
+                    <a 
+                      href="tel:11988231504"
+                      className="hover:text-[#d4af37] transition-colors"
+                    >
+                      (11) 98823-1504
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li className="flex items-start gap-2.5">
+                <Globe className="w-4 h-4 text-[#d4af37] shrink-0 mt-0.5" />
+                <div>
+                  <span className="block text-slate-400 text-[11px]">Site Oficial:</span>
                   <a 
-                    href="tel:11998809708"
-                    className="text-white hover:text-[#d4af37] transition-colors font-medium text-left"
+                    href="https://acedep.org.br"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white hover:text-[#d4af37] transition-colors font-medium"
                   >
-                    (11) 99880-9708
+                    acedep.org.br
                   </a>
                 </div>
               </li>

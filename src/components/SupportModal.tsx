@@ -36,8 +36,9 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
 
   if (!isOpen) return null;
 
-  const targetEmail = 'giuli.pereira@gmail.com';
-  const targetPhone = '5511998809708';
+  const targetEmail = 'acedep@hotmail.com';
+  const targetPhone = '5511981047553';
+  const displayPhones = '(11) 98104-7553 • (11) 98823-1504';
 
   const generateEmailBody = () => {
     return `Olá Equipe ACEDEP,\n\nProposta de Apoio / Patrocínio enviada pelo site:\n\n` +
@@ -118,7 +119,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
                   Proposta Preparada com Sucesso!
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed mt-1">
-                  Agradecemos imensamente! Sua proposta foi direcionada para <strong>{targetEmail}</strong> e <strong>(11) 99880-9708</strong>. Clique abaixo para enviar agora:
+                  Agradecemos imensamente! Sua proposta foi direcionada para <strong>{targetEmail}</strong> e <strong>{displayPhones}</strong>. Clique abaixo para enviar agora:
                 </p>
               </div>
 
@@ -275,7 +276,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
                       required
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="(11) 99880-9708"
+                      placeholder="(11) 98104-7553"
                       className="w-full px-3 py-2 bg-[#060e1c] border border-slate-700 rounded-md text-sm text-white focus:outline-none focus:border-[#d4af37]"
                     />
                   </div>

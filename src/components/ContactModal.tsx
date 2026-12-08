@@ -31,11 +31,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
   if (!isOpen) return null;
 
-  const targetEmail = 'giuli.pereira@gmail.com';
-  const targetPhone = '5511998809708';
+  const targetEmail = 'acedep@hotmail.com';
+  const targetPhone = '5511981047553';
+  const secondaryPhone = '5511988231504';
+  const displayPhones = '(11) 98104-7553 • (11) 98823-1504';
 
   const generateEmailBody = () => {
-    return `Olá ACEDEP,\n\nMensagem enviada pelo site oficial:\n\n` +
+    return `Olá ACEDEP,\n\nMensagem enviada pelo site oficial (acedep.org.br):\n\n` +
       `• Nome: ${formData.name}\n` +
       `• E-mail: ${formData.email}\n` +
       `• Telefone/WhatsApp: ${formData.phone}\n` +
@@ -57,6 +59,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   )}&body=${encodeURIComponent(generateEmailBody())}`;
 
   const whatsappUrl = `https://wa.me/${targetPhone}?text=${encodeURIComponent(generateWhatsAppMessage())}`;
+  const whatsappUrlSecondary = `https://wa.me/${secondaryPhone}?text=${encodeURIComponent(generateWhatsAppMessage())}`;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -110,7 +113,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   Mensagem Preparada com Sucesso!
                 </h4>
                 <p className="text-xs text-slate-300 max-w-md mx-auto leading-relaxed mt-1">
-                  Sua mensagem foi direcionada para <strong>{targetEmail}</strong> e <strong>(11) 99880-9708</strong>. Para garantir envio imediato, use os botões rápidos abaixo:
+                  Sua mensagem foi direcionada para <strong>{targetEmail}</strong> e <strong>{displayPhones}</strong>. Para garantir envio imediato, use os botões rápidos abaixo:
                 </p>
               </div>
 
@@ -123,7 +126,18 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   className="w-full py-3 px-4 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>Enviar pelo WhatsApp (11 99880-9708)</span>
+                  <span>Enviar pelo WhatsApp (11) 98104-7553</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+
+                <a
+                  href={whatsappUrlSecondary}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 px-4 rounded-lg bg-emerald-700/80 hover:bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Enviar pelo WhatsApp (11) 98823-1504</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
 
@@ -184,7 +198,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                     <Phone className="w-3.5 h-3.5" />
                     <span>WhatsApp / Telefone</span>
                   </div>
-                  <p className="text-[11px] text-slate-300">(11) 99880-9708</p>
+                  <p className="text-[11px] text-slate-300">{displayPhones}</p>
                 </div>
               </div>
 
@@ -228,7 +242,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                       required
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="(11) 99880-9708"
+                      placeholder="(11) 98104-7553"
                       className="w-full px-3 py-2 bg-[#060e1c] border border-slate-700 rounded-md text-sm text-white focus:outline-none focus:border-[#d4af37]"
                     />
                   </div>

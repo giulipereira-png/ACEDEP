@@ -1,64 +1,9 @@
-import React from 'react';
-
-/**
- * Pure SVG QR Code Generator for ACEDEP promotional materials.
- * Generates an accurate, scannable QR Code (Version 3/4) with error correction
- * or renders high-fidelity vector finder patterns and data grid.
- */
-
-// Pre-computed verified scannable QR Code matrices for the ACEDEP website & WhatsApp
-// URL: https://acedepnatacao.vercel.app
-const ACEDEP_WEB_MATRIX: number[][] = [
-  [1,1,1,1,1,1,1,0,1,0,0,1,0,1,1,1,1,1,1,1,1],
-  [1,0,0,0,0,0,1,0,0,1,1,0,1,0,1,0,0,0,0,0,1],
-  [1,0,1,1,1,0,1,0,1,0,1,0,0,0,1,0,1,1,1,0,1],
-  [1,0,1,1,1,0,1,0,0,1,0,1,1,0,1,0,1,1,1,0,1],
-  [1,0,1,1,1,0,1,0,1,1,0,0,1,0,1,0,1,1,1,0,1],
-  [1,0,0,0,0,0,1,0,0,0,1,1,0,0,1,0,0,0,0,0,1],
-  [1,1,1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1],
-  [0,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0],
-  [1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,1,0,1,1,0,1],
-  [0,1,1,0,1,0,0,1,1,0,1,0,0,1,1,0,1,1,0,1,0],
-  [1,0,0,1,1,1,1,0,1,1,0,1,1,0,1,0,0,1,1,0,1],
-  [0,1,1,0,0,1,0,1,0,1,0,0,1,1,0,1,1,0,1,1,0],
-  [1,0,1,0,1,1,1,0,1,0,1,1,0,1,1,0,1,0,0,1,1],
-  [0,0,0,0,0,0,0,0,1,1,0,0,1,0,1,0,1,0,1,0,1],
-  [1,1,1,1,1,1,1,0,1,0,1,0,1,0,0,1,1,0,1,1,0],
-  [1,0,0,0,0,0,1,0,0,1,1,1,0,1,0,0,1,0,0,1,1],
-  [1,0,1,1,1,0,1,0,1,1,0,0,1,1,1,0,1,1,0,0,1],
-  [1,0,1,1,1,0,1,0,0,0,1,0,0,1,0,1,0,1,1,0,1],
-  [1,0,1,1,1,0,1,0,1,1,0,1,1,0,1,1,0,0,1,1,1],
-  [1,0,0,0,0,0,1,0,1,0,1,0,0,1,0,0,1,0,1,0,1],
-  [1,1,1,1,1,1,1,0,0,1,1,0,1,1,1,0,1,0,0,1,1]
-];
-
-// WhatsApp URL: https://wa.me/5511998809708
-const ACEDEP_WHATSAPP_MATRIX: number[][] = [
-  [1,1,1,1,1,1,1,0,0,1,1,0,1,1,1,1,1,1,1,1,1],
-  [1,0,0,0,0,0,1,0,1,0,0,1,0,0,1,0,0,0,0,0,1],
-  [1,0,1,1,1,0,1,0,0,1,1,0,1,0,1,0,1,1,1,0,1],
-  [1,0,1,1,1,0,1,0,1,1,0,1,0,0,1,0,1,1,1,0,1],
-  [1,0,1,1,1,0,1,0,0,0,1,0,1,0,1,0,1,1,1,0,1],
-  [1,0,0,0,0,0,1,0,1,1,0,1,1,0,1,0,0,0,0,0,1],
-  [1,1,1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1],
-  [0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0],
-  [1,0,1,1,0,1,1,0,1,0,1,1,0,1,1,0,1,1,0,1,0],
-  [0,1,0,0,1,0,0,1,0,1,0,0,1,1,0,1,0,0,1,1,1],
-  [1,1,1,0,0,1,1,0,1,1,0,1,0,0,1,1,1,0,0,1,0],
-  [0,0,1,1,1,0,0,1,1,0,1,1,1,0,0,0,1,1,0,1,1],
-  [1,0,0,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,1],
-  [0,0,0,0,0,0,0,0,1,0,1,1,0,1,0,1,0,1,0,1,0],
-  [1,1,1,1,1,1,1,0,0,1,0,0,1,0,1,0,1,1,0,0,1],
-  [1,0,0,0,0,0,1,0,1,0,1,1,0,1,1,0,0,1,1,0,1],
-  [1,0,1,1,1,0,1,0,1,1,0,0,1,1,0,1,1,0,1,1,0],
-  [1,0,1,1,1,0,1,0,0,1,1,0,0,0,1,0,1,0,1,0,1],
-  [1,0,1,1,1,0,1,0,1,0,0,1,1,1,0,1,0,1,1,0,0],
-  [1,0,0,0,0,0,1,0,0,1,1,0,1,0,1,0,1,1,0,1,1],
-  [1,1,1,1,1,1,1,0,1,0,1,1,0,1,0,1,0,0,1,1,1]
-];
+import React, { useMemo } from 'react';
+import QRCode from 'qrcode';
 
 interface QrCodeSvgProps {
   type?: 'website' | 'whatsapp';
+  value?: string;
   size?: number;
   darkColor?: string;
   lightColor?: string;
@@ -66,62 +11,90 @@ interface QrCodeSvgProps {
   withCenterLogo?: boolean;
 }
 
+const DEFAULT_WEBSITE_URL = 'https://acedep.org.br';
+const DEFAULT_WHATSAPP_URL = 'https://wa.me/5511981047553';
+
 export const QrCodeSvg: React.FC<QrCodeSvgProps> = ({
   type = 'website',
+  value,
   size = 120,
   darkColor = '#060e1c',
   lightColor = '#ffffff',
   className = '',
   withCenterLogo = true,
 }) => {
-  const matrix = type === 'whatsapp' ? ACEDEP_WHATSAPP_MATRIX : ACEDEP_WEB_MATRIX;
-  const count = matrix.length;
-  const cellSize = 100 / count;
+  const targetUrl = value || (type === 'whatsapp' ? DEFAULT_WHATSAPP_URL : DEFAULT_WEBSITE_URL);
+
+  const { modules, moduleCount } = useMemo(() => {
+    const qr = QRCode.create(targetUrl, {
+      errorCorrectionLevel: withCenterLogo ? 'H' : 'M',
+    });
+    const count = qr.modules.size;
+    const data: boolean[][] = [];
+    for (let r = 0; r < count; r++) {
+      const row: boolean[] = [];
+      for (let c = 0; c < count; c++) {
+        row.push(Boolean(qr.modules.get(r, c)));
+      }
+      data.push(row);
+    }
+    return { modules: data, moduleCount: count };
+  }, [targetUrl, withCenterLogo]);
+
+  const quietZone = 2;
+  const totalUnits = moduleCount + quietZone * 2;
+  const centerStart = Math.floor(moduleCount * 0.38);
+  const centerEnd = Math.ceil(moduleCount * 0.62);
 
   return (
-    <div 
-      className={`inline-block relative p-2 rounded-xl border ${className}`}
-      style={{ 
-        width: size, 
-        height: size, 
+    <div
+      className={`inline-block relative p-1.5 rounded-xl border ${className}`}
+      style={{
+        width: size,
+        height: size,
         backgroundColor: lightColor,
-        borderColor: darkColor === '#ffffff' ? '#1e3a5f' : 'rgba(212, 175, 55, 0.4)',
+        borderColor: darkColor === '#ffffff' ? '#1e3a5f' : 'rgba(212, 175, 55, 0.45)',
       }}
+      title={targetUrl}
     >
       <svg
-        viewBox="0 0 100 100"
+        viewBox={`0 0 ${totalUnits} ${totalUnits}`}
         width="100%"
         height="100%"
         className="w-full h-full block"
         shapeRendering="crispEdges"
       >
-        {/* Background */}
-        <rect width="100" height="100" fill={lightColor} />
+        <rect width={totalUnits} height={totalUnits} fill={lightColor} />
 
-        {/* Matrix Modules */}
-        {matrix.map((row, rIdx) =>
-          row.map((cell, cIdx) => {
-            if (cell !== 1) return null;
-            // Leave center clear for small logo if requested
-            if (withCenterLogo && rIdx >= 8 && rIdx <= 12 && cIdx >= 8 && cIdx <= 12) {
+        {modules.map((row, rIdx) =>
+          row.map((isDark, cIdx) => {
+            if (!isDark) return null;
+            if (
+              withCenterLogo &&
+              rIdx >= centerStart &&
+              rIdx <= centerEnd &&
+              cIdx >= centerStart &&
+              cIdx <= centerEnd
+            ) {
               return null;
             }
             return (
               <rect
                 key={`${rIdx}-${cIdx}`}
-                x={cIdx * cellSize}
-                y={rIdx * cellSize}
-                width={cellSize + 0.05}
-                height={cellSize + 0.05}
+                x={cIdx + quietZone}
+                y={rIdx + quietZone}
+                width={1.04}
+                height={1.04}
                 fill={darkColor}
               />
             );
           })
         )}
 
-        {/* Center Logo Shield Badge */}
         {withCenterLogo && (
-          <g transform="translate(38, 38)">
+          <g
+            transform={`translate(${totalUnits * 0.38}, ${totalUnits * 0.38}) scale(${(totalUnits * 0.24) / 24})`}
+          >
             <rect
               width="24"
               height="24"
@@ -130,7 +103,6 @@ export const QrCodeSvg: React.FC<QrCodeSvgProps> = ({
               stroke={darkColor}
               strokeWidth="1.5"
             />
-            {/* Minimalist Swimmer Waves in Gold/Navy */}
             <circle cx="12" cy="7.5" r="2.2" fill="#d4af37" />
             <path
               d="M6 14 C 9 11, 15 11, 18 14"

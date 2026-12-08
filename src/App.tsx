@@ -230,7 +230,9 @@ export default function App() {
           <AdminCoachPortalModal />
 
           {/* Floating Print Action Button */}
-          <FloatingPrintButton onOpenFlyerModal={() => setFlyerModalOpen(true)} />
+          {!flyerModalOpen && currentPage !== 'folheto' && (
+            <FloatingPrintButton onOpenFlyerModal={() => setFlyerModalOpen(true)} />
+          )}
         </div>
       </CommunityProvider>
     </PhotosProvider>

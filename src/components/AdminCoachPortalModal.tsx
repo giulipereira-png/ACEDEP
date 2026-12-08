@@ -953,11 +953,11 @@ export const AdminCoachPortalModal: React.FC = () => {
 
     if (broadcastRecipientMode === 'specific') {
       const target = athletes.find((a) => a.id === (broadcastSpecificAthleteId || athletes[0]?.id));
-      const toEmail = target?.guardianEmail || 'contato@acedep.org.br';
+      const toEmail = target?.guardianEmail || 'acedep@hotmail.com';
       mailUrl = `mailto:${toEmail}?subject=${encodedSubject}&body=${encodedBody}`;
     } else {
       const parentEmails = getAllParentEmails().join(',');
-      mailUrl = `mailto:contato@acedep.org.br?bcc=${parentEmails}&subject=${encodedSubject}&body=${encodedBody}`;
+      mailUrl = `mailto:acedep@hotmail.com?bcc=${parentEmails}&subject=${encodedSubject}&body=${encodedBody}`;
     }
 
     window.open(mailUrl, '_blank');
@@ -2115,7 +2115,7 @@ export const AdminCoachPortalModal: React.FC = () => {
                         const target = athletes.find((a) => a.id === broadcastSpecificAthleteId);
                         const phone = (target?.guardianPhone || '').replace(/\D/g, '');
                         const msg = `*ACEDEP Natação Paralímpica - Comunicado Oficial*\n\n*Assunto:* ${broadcastSubject || 'Informativo'}\n\n${broadcastBody || 'Acesse o portal da ACEDEP para conferir as atualizações.'}\n\n_Atenciosamente, Comissão Técnica ACEDEP_`;
-                        const targetPhone = phone.length >= 10 ? (phone.startsWith('55') ? phone : `55${phone}`) : '5511998809708';
+                        const targetPhone = phone.length >= 10 ? (phone.startsWith('55') ? phone : `55${phone}`) : '5511981047553';
                         window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`, '_blank');
                       }}
                       className="px-4 py-2.5 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 font-semibold text-xs transition-all cursor-pointer border border-emerald-500/30 flex items-center gap-1.5"

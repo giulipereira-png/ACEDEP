@@ -44,7 +44,7 @@ export const AthleteEnrollmentModal: React.FC<AthleteEnrollmentModalProps> = ({
 
   if (!isOpen) return null;
 
-  const targetPhone = '5511998809708'; // WhatsApp Oficial ACEDEP
+  const targetPhone = '5511981047553'; // WhatsApp Oficial ACEDEP
 
   const generateWhatsAppMessage = () => {
     return `*ACEDEP - Nova Solicitação de Avaliação*\n\n` +
@@ -320,7 +320,7 @@ export const AthleteEnrollmentModal: React.FC<AthleteEnrollmentModalProps> = ({
                     required
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="(11) 99880-9708"
+                    placeholder="(11) 98104-7553"
                     className="w-full px-3 py-2 bg-[#060e1c] border border-slate-700 rounded-md text-sm text-white focus:outline-none focus:border-[#d4af37]"
                   />
                 </div>

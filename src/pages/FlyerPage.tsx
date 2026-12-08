@@ -1,24 +1,30 @@
 import React, { useState } from 'react';
-import { 
-  Printer, 
-  Download, 
-  ArrowLeft, 
-  Palette, 
-  FileText, 
-  Scissors, 
-  Building2, 
-  Sparkles, 
-  Info, 
-  Share2, 
-  Check, 
-  ShieldCheck, 
-  Phone, 
-  QrCode,
-  Layers,
+import {
+  Printer,
+  Download,
+  ArrowLeft,
+  Palette,
+  FileText,
+  Scissors,
+  Building2,
+  Sparkles,
+  Info,
+  Share2,
+  Check,
   Sun,
-  Moon
+  Moon,
+  Loader2,
 } from 'lucide-react';
-import { FlyerPrintSheet, FlyerModel, FlyerTheme } from '../components/FlyerPrintSheet';
+import {
+  FlyerPrintSheet,
+  FlyerModel,
+  FlyerTheme,
+  DEFAULT_CONTACT_PHONE,
+  DEFAULT_CONTACT_EMAIL,
+  DEFAULT_WEBSITE_URL,
+} from '../components/FlyerPrintSheet';
+import { usePhotos } from '../context/PhotosContext';
+import { generateFlyerPdf, printFlyerClean } from '../utils/flyerPdfGenerator';
 
 interface FlyerPageProps {
   onBackToHome: () => void;
@@ -26,14 +32,45 @@ interface FlyerPageProps {
 }
 
 export const FlyerPage: React.FC<FlyerPageProps> = ({ onBackToHome }) => {
+  const { photos } = usePhotos();
   const [model, setModel] = useState<FlyerModel>('institutional');
   const [theme, setTheme] = useState<FlyerTheme>('navy');
-  const [customMessage, setCustomMessage] = useState('🏊 Vagas abertas para novas avaliações nas piscinas do CPB!');
-  const [contactPhone, setContactPhone] = useState('(11) 99880-9708');
+  const [customMessage, setCustomMessage] = useState('Vagas abertas para novas avaliações nas piscinas do CPB!');
+  const [contactPhone, setContactPhone] = useState(DEFAULT_CONTACT_PHONE);
+  const [contactEmail, setContactEmail] = useState(DEFAULT_CONTACT_EMAIL);
+  const [websiteUrl, setWebsiteUrl] = useState(DEFAULT_WEBSITE_URL);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
+  const [pdfSuccess, setPdfSuccess] = useState(false);
+
+  const teamPhotoUrl = photos?.about_team || '/IMG_4378.jpeg';
+
+  const handleDownloadPdf = async () => {
+    if (downloadingPdf) return;
+    setDownloadingPdf(true);
+    setPdfSuccess(false);
+    try {
+      await generateFlyerPdf({
+        model,
+        theme,
+        customMessage,
+        contactPhone,
+        contactEmail,
+        websiteUrl,
+        teamPhotoUrl,
+      });
+      setPdfSuccess(true);
+      setTimeout(() => setPdfSuccess(false), 3000);
+    } catch (err) {
+      console.error('Erro ao gerar PDF do folheto:', err);
+      printFlyerClean();
+    } finally {
+      setDownloadingPdf(false);
+    }
+  };
 
   const handlePrint = () => {
-    window.print();
+    printFlyerClean();
   };
 
   const handleCopyShareLink = () => {
@@ -45,13 +82,13 @@ export const FlyerPage: React.FC<FlyerPageProps> = ({ onBackToHome }) => {
   };
 
   return (
-    <div className="pt-24 pb-16 min-h-screen bg-[#060e1c] text-slate-100">
+    <div className="pt-28 pb-16 min-h-screen bg-[#060e1c] text-slate-100">
       {/* Non-printable Control Header & Toolbar */}
       <div className="no-print max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
-        
         {/* Navigation Breadcrumb */}
-        <div className="flex items-center justify-between gap-4 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <button
+            type="button"
             onClick={onBackToHome}
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-[#d4af37] transition-colors cursor-pointer"
           >
@@ -59,10 +96,11 @@ export const FlyerPage: React.FC<FlyerPageProps> = ({ onBackToHome }) => {
             <span>Voltar para o Início</span>
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
+              type="button"
               onClick={handleCopyShareLink}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer"
               title="Copiar link direto para este folheto"
             >
               {copiedLink ? (
@@ -73,16 +111,42 @@ export const FlyerPage: React.FC<FlyerPageProps> = ({ onBackToHome }) => {
               ) : (
                 <>
                   <Share2 className="w-3.5 h-3.5 text-[#d4af37]" />
-                  <span>Compartilhar Folheto</span>
+                  <span>Compartilhar Link</span>
                 </>
               )}
             </button>
+
             <button
+              type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#e5c058] to-[#c49e29] text-[#060e1c] text-sm font-black shadow-lg shadow-[#d4af37]/25 hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0f284a] hover:bg-[#163866] text-[#f3e5ab] border border-[#d4af37]/40 text-xs sm:text-sm font-bold transition-all cursor-pointer"
             >
-              <Printer className="w-4 h-4" />
-              <span>Imprimir / Salvar em PDF</span>
+              <Printer className="w-4 h-4 text-[#d4af37]" />
+              <span>Imprimir (A4)</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleDownloadPdf}
+              disabled={downloadingPdf}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#e5c058] to-[#c49e29] text-[#060e1c] text-xs sm:text-sm font-black shadow-lg shadow-[#d4af37]/25 hover:brightness-110 active:scale-95 transition-all cursor-pointer disabled:opacity-70"
+            >
+              {downloadingPdf ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Gerando PDF...</span>
+                </>
+              ) : pdfSuccess ? (
+                <>
+                  <Check className="w-4 h-4" />
+                  <span>PDF Baixado!</span>
+                </>
+              ) : (
+                <>
+                  <Download className="w-4 h-4" />
+                  <span>Baixar PDF Pronto (A4)</span>
+                </>
+              )}
             </button>
           </div>
         </div>
@@ -99,32 +163,43 @@ export const FlyerPage: React.FC<FlyerPageProps> = ({ onBackToHome }) => {
                 Folheto para Impressão da ACEDEP
               </h1>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Desenvolvido com a mesma identidade visual da página para você imprimir em papel A4 ou salvar em PDF e divulgar a associação em escolas, consultórios, clínicas, competições e eventos esportivos.
+                Desenvolvido com a mesma identidade visual da página para você baixar o PDF pronto ou imprimir em papel A4 e divulgar a associação em escolas, consultórios, clínicas, competições e eventos esportivos.
               </p>
             </div>
 
-            {/* Quick Print Callout */}
+            {/* Quick Print & PDF Callout */}
             <div className="bg-[#060e1c]/80 border border-[#d4af37]/30 rounded-xl p-4 shrink-0 text-center lg:text-right space-y-2">
               <span className="text-xs text-slate-400 block font-medium">Formato Pronto para Folha A4</span>
-              <button
-                onClick={handlePrint}
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#d4af37] text-[#060e1c] text-sm font-black hover:bg-[#e5c058] transition-all flex items-center justify-center gap-2 shadow-lg cursor-pointer"
-              >
-                <Printer className="w-4 h-4" />
-                <span>Imprimir Agora (A4)</span>
-              </button>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <button
+                  type="button"
+                  onClick={handleDownloadPdf}
+                  disabled={downloadingPdf}
+                  className="px-5 py-3 rounded-xl bg-[#d4af37] text-[#060e1c] text-sm font-black hover:bg-[#e5c058] transition-all flex items-center justify-center gap-2 shadow-lg cursor-pointer disabled:opacity-70"
+                >
+                  {downloadingPdf ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+                  <span>{downloadingPdf ? 'Gerando...' : 'Baixar PDF (A4)'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handlePrint}
+                  className="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-bold border border-white/15 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Printer className="w-4 h-4 text-[#d4af37]" />
+                  <span>Imprimir</span>
+                </button>
+              </div>
               <span className="text-[10px] text-slate-400 block">
-                Dica: Escolha "Salvar como PDF" no diálogo para enviar pelo WhatsApp
+                O botão "Baixar PDF" salva o arquivo direto pronto para WhatsApp e gráfica.
               </span>
             </div>
           </div>
 
           {/* Interactive Customization Controls */}
           <div className="mt-8 pt-6 border-t border-slate-800/80 grid grid-cols-1 md:grid-cols-3 gap-6">
-            
             {/* 1. Escolha de Modelo */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#d4af37] mb-2 flex items-center gap-1.5">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#d4af37] mb-2 flex items-center gap-1.5">
                 <FileText className="w-3.5 h-3.5" />
                 <span>1. Formato do Folheto</span>
               </label>
@@ -190,7 +265,7 @@ export const FlyerPage: React.FC<FlyerPageProps> = ({ onBackToHome }) => {
 
             {/* 2. Escolha do Tema de Cores para Impressão */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#d4af37] mb-2 flex items-center gap-1.5">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#d4af37] mb-2 flex items-center gap-1.5">
                 <Palette className="w-3.5 h-3.5" />
                 <span>2. Modo de Impressão</span>
               </label>
@@ -243,23 +318,46 @@ export const FlyerPage: React.FC<FlyerPageProps> = ({ onBackToHome }) => {
               </div>
             </div>
 
-            {/* 3. Personalização de Texto & Telefone */}
+            {/* 3. Personalização de Texto & Contato */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#d4af37] mb-2 flex items-center gap-1.5">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#d4af37] mb-2 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>3. Personalizar Informações</span>
               </label>
-              
-              <div className="space-y-3">
+
+              <div className="space-y-2.5">
                 <div>
-                  <span className="text-[11px] text-slate-400 block mb-1">WhatsApp de Contato:</span>
+                  <span className="text-[11px] text-slate-400 block mb-1">Telefones / WhatsApp:</span>
                   <input
                     type="text"
                     value={contactPhone}
                     onChange={(e) => setContactPhone(e.target.value)}
-                    placeholder="(11) 99880-9708"
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-[#1e3a5f] text-white text-xs placeholder-slate-500 focus:outline-none focus:border-[#d4af37]"
+                    placeholder={DEFAULT_CONTACT_PHONE}
+                    className="w-full px-3 py-1.5 rounded-xl bg-black/40 border border-[#1e3a5f] text-white text-xs placeholder-slate-500 focus:outline-none focus:border-[#d4af37]"
                   />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <span className="text-[11px] text-slate-400 block mb-1">E-mail:</span>
+                    <input
+                      type="text"
+                      value={contactEmail}
+                      onChange={(e) => setContactEmail(e.target.value)}
+                      placeholder={DEFAULT_CONTACT_EMAIL}
+                      className="w-full px-3 py-1.5 rounded-xl bg-black/40 border border-[#1e3a5f] text-white text-xs placeholder-slate-500 focus:outline-none focus:border-[#d4af37]"
+                    />
+                  </div>
+                  <div>
+                    <span className="text-[11px] text-slate-400 block mb-1">Site:</span>
+                    <input
+                      type="text"
+                      value={websiteUrl}
+                      onChange={(e) => setWebsiteUrl(e.target.value)}
+                      placeholder={DEFAULT_WEBSITE_URL}
+                      className="w-full px-3 py-1.5 rounded-xl bg-black/40 border border-[#1e3a5f] text-white text-xs placeholder-slate-500 focus:outline-none focus:border-[#d4af37]"
+                    />
+                  </div>
                 </div>
 
                 <div>
@@ -269,24 +367,12 @@ export const FlyerPage: React.FC<FlyerPageProps> = ({ onBackToHome }) => {
                     value={customMessage}
                     onChange={(e) => setCustomMessage(e.target.value)}
                     placeholder="Ex: Vagas abertas para novos alunos..."
-                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-[#1e3a5f] text-white text-xs placeholder-slate-500 focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-3 py-1.5 rounded-xl bg-black/40 border border-[#1e3a5f] text-white text-xs placeholder-slate-500 focus:outline-none focus:border-[#d4af37]"
                   />
-                </div>
-
-                <div className="pt-1">
-                  <button
-                    onClick={handlePrint}
-                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#b8952b] text-[#060e1c] font-black text-xs hover:brightness-110 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
-                  >
-                    <Printer className="w-3.5 h-3.5" />
-                    <span>Visualizar Impressão (Ctrl + P)</span>
-                  </button>
                 </div>
               </div>
             </div>
-
           </div>
-
         </div>
 
         {/* Section title for Preview */}
@@ -296,14 +382,15 @@ export const FlyerPage: React.FC<FlyerPageProps> = ({ onBackToHome }) => {
             <span>Pré-visualização em Escala Real A4 (210mm × 297mm):</span>
           </div>
           <button
-            onClick={handlePrint}
+            type="button"
+            onClick={handleDownloadPdf}
+            disabled={downloadingPdf}
             className="text-xs text-[#d4af37] hover:underline font-bold flex items-center gap-1 cursor-pointer"
           >
-            <Printer className="w-3.5 h-3.5" />
-            <span>Imprimir agora</span>
+            <Download className="w-3.5 h-3.5" />
+            <span>{downloadingPdf ? 'Gerando PDF...' : 'Baixar PDF agora'}</span>
           </button>
         </div>
-
       </div>
 
       {/* Printable Sheet Viewport Container */}
@@ -313,20 +400,31 @@ export const FlyerPage: React.FC<FlyerPageProps> = ({ onBackToHome }) => {
           theme={theme}
           customMessage={customMessage}
           contactPhone={contactPhone}
+          contactEmail={contactEmail}
+          websiteUrl={websiteUrl}
         />
       </div>
 
-      {/* Floating Print Action Button (Mobile & Desktop helper) */}
-      <div className="no-print fixed bottom-6 right-6 z-40">
+      {/* Floating Download/Print Action Bar on FlyerPage */}
+      <div className="no-print fixed bottom-6 right-6 z-[60] flex items-center gap-2">
         <button
+          type="button"
           onClick={handlePrint}
-          className="flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-[#d4af37] via-[#e5c058] to-[#c49e29] text-[#060e1c] font-black shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white/20"
+          className="flex items-center gap-2 px-4 py-3 rounded-full bg-[#0a192f] hover:bg-[#132f52] text-[#f3e5ab] font-bold shadow-2xl border-2 border-[#d4af37]/70 cursor-pointer text-xs sm:text-sm"
         >
-          <Printer className="w-5 h-5" />
-          <span className="text-sm">Imprimir Folheto</span>
+          <Printer className="w-4 h-4 text-[#d4af37]" />
+          <span>Imprimir</span>
+        </button>
+        <button
+          type="button"
+          onClick={handleDownloadPdf}
+          disabled={downloadingPdf}
+          className="flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-[#d4af37] via-[#e5c058] to-[#c49e29] text-[#060e1c] font-black shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white/20 text-xs sm:text-sm disabled:opacity-70"
+        >
+          {downloadingPdf ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-5 h-5" />}
+          <span>{downloadingPdf ? 'Gerando PDF...' : 'Baixar PDF (A4)'}</span>
         </button>
       </div>
-
     </div>
   );
 };
